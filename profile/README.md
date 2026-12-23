@@ -20,40 +20,16 @@ As of current time, we organize our work across two primary domains: **AI & Spee
 | **[Onzoku](https://github.com/Pulsar-DT/onzoku)** | Public | A lightweight, Go-based OpenSubsonic companion server and the official backend powering Kikite. |
 | **Vocaformer** | Private | An open-source, transformer-based vocal synthesis engine pushing the boundaries of expressive audio generation. |
 
-## Release Verification & Signing Key
+## Release Signing Key
 
-Official GitHub Releases across Pulsar Dynamic Technologies repositories are signed with our organization-wide OpenPGP release signing key and backed by GitHub Artifact Attestations (Sigstore).
+Official releases across Pulsar Dynamic Technologies repositories are signed with our organization-wide OpenPGP key and backed by GitHub Artifact Attestations.
 
-- **Primary Key Fingerprint:** `F730 F798 A424 A299 48F2 8E1B F886 DD85 0B86 6AE8`
-- **Compact Fingerprint (for `validpgpkeys`):** `F730F798A424A29948F28E1BF886DD850B866AE8`
-- **Public Key File:** [`SIGNING_KEY.asc`](https://raw.githubusercontent.com/Pulsar-DT/.github/main/SIGNING_KEY.asc)
-
-### Importing the Public Key
-
-```bash
-# Direct download from GitHub
-curl -fsSL https://raw.githubusercontent.com/Pulsar-DT/.github/main/SIGNING_KEY.asc | gpg --import
-
-# Or via keyserver
-gpg --keyserver hkps://keyserver.ubuntu.com --recv-keys F730F798A424A29948F28E1BF886DD850B866AE8
-```
-
-### Verifying Release Artifacts
-
-```bash
-# Verify checksum manifest and downloaded files
-gpg --verify SHA256SUMS.txt.asc SHA256SUMS.txt
-sha256sum -c --ignore-missing SHA256SUMS.txt
-
-# Or verify an individual signed archive directly (e.g. for downstream packagers)
-gpg --verify <artifact>.asc <artifact>
-
-# Verify keyless GitHub build provenance attestation
-gh attestation verify <artifact> --owner Pulsar-DT
-```
+- **UID:** `Pulsar Dynamic Technologies (Release Signing) <pulsardynamictech@gmail.com>`
+- **Fingerprint:** `F730 F798 A424 A299 48F2 8E1B F886 DD85 0B86 6AE8` (`F730F798A424A29948F28E1BF886DD850B866AE8`)
+- **Public Key:** [`SIGNING_KEY.asc`](https://raw.githubusercontent.com/Pulsar-DT/.github/main/SIGNING_KEY.asc)
 
 <details>
-<summary>ASCII-Armored Public Key (<code>SIGNING_KEY.asc</code>)</summary>
+<summary>ASCII-Armored Public Key</summary>
 
 ```text
 -----BEGIN PGP PUBLIC KEY BLOCK-----
